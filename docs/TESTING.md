@@ -247,6 +247,13 @@ These happened on 2026-11-28 and are reported as they occurred:
    imports now use a client that follows redirects only within the same scheme, and none for
    loopback http. Covered by three new `ResumableDownloaderTest` cases and
    `url_import_does_not_follow_a_redirect_away_from_the_device`.
+7. **Relay tests failed on Linux (real bug, fixed).** The first GitHub Actions run (Ubuntu) failed
+   in `:relay:test`, although every test passed on Windows. `Relay.close()` returned while the
+   accept thread still held the port: on Linux, closing a server socket that another thread is
+   blocked on only marks it closed until that thread wakes, so restarting a relay on the same
+   port failed with "Address already in use". A standalone check showed 231 of 300 immediate
+   rebinds failing on Linux and none on Windows. `close()` now waits for the accept thread. All
+   228 JVM tests then passed on Linux (Ubuntu under WSL 2, JDK 21.0.13).
 
 These happened during the final test session on 2026-11-27 and are reported as they occurred.
 
@@ -310,8 +317,9 @@ work:
 - **Long-running operation** over hours or days, and battery use.
 - **Release builds and R8 minification.** A release APK was built and signed once with a
   throwaway key, but never installed or run. R8 was never enabled.
-- **The GitHub Actions workflow** (`.github/workflows/build.yml`). It was written before the
-  repository was first pushed and had not run when this was recorded.
+- **Most of the GitHub Actions workflow** (`.github/workflows/build.yml`). Its first run staged
+  the runtime and ran the JVM tests, which failed on Linux (failure 7 above). The debug APK build
+  and the signed release job had not run on GitHub when this was recorded.
 - **Restoring a backup on a different device** (a round trip on one device was tested).
 - **Load and abuse testing** of the gateway and the relay beyond the unit tests.
 - **Accessibility, tablets, landscape layouts and languages other than English.**

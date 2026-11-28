@@ -32,5 +32,7 @@ tasks.withType<Test> {
     useJUnit()
     testLogging {
         events("passed", "skipped", "failed")
+        // Full stack traces in the console, so CI logs show why a test failed.
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

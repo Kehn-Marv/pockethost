@@ -77,6 +77,7 @@ class Relay(private val config: RelayConfig) : Closeable {
     private val pool = Executors.newCachedThreadPool { r -> Thread(r, "relay-worker").apply { isDaemon = true } }
     private val ticker: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "relay-ticker").apply { isDaemon = true } }
     @Volatile private var server: ServerSocket? = null
+    @Volatile private var acceptThread: Thread? = null
 
     val boundPort: Int get() = server?.localPort ?: -1
 
@@ -87,7 +88,7 @@ class Relay(private val config: RelayConfig) : Closeable {
         s.reuseAddress = true
         s.bind(InetSocketAddress(config.bindAddress, config.port), 200)
         server = s
-        Thread({ acceptLoop(s) }, "relay-accept").apply { isDaemon = true }.start()
+        acceptThread = Thread({ acceptLoop(s) }, "relay-accept").apply { isDaemon = true; start() }
         // Liveness: ping every phone; drop sessions silent for too long so stale routes disappear.
         // Pings are written from the worker pool, never from the ticker thread, so one phone that
         // stops reading cannot stall liveness checks for every other phone.
@@ -390,6 +391,11 @@ class Relay(private val config: RelayConfig) : Closeable {
 
     override fun close() {
         runCatching { server?.close() }
+        // On Linux, closing a server socket that another thread is blocked on in accept() only
+        // marks it closed; the port is released when that thread wakes up. Wait for it, so that a
+        // relay started on the same port right after this returns does not fail with "Address
+        // already in use" (Windows releases the port at once, which hid this in local test runs).
+        acceptThread?.takeIf { it !== Thread.currentThread() }?.let { runCatching { it.join(5_000) } }
         sessions.values.forEach { it.close("relay shutting down") }
         sessions.clear()
         ticker.shutdownNow()
