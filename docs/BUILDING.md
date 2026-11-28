@@ -88,8 +88,24 @@ PocketHost's projects and data.
 - **A pushed tag such as `v0.1.0`:** also builds a release APK signed with your key and attaches
   it, with its SHA-256, to a new GitHub release.
 
-Debug APKs from CI are signed with a different throwaway key on every run, so one cannot update
-another; use them for testing only. To set up release signing once:
+Debug APKs from CI are signed with a shared debug key kept in the repository secret
+`POCKETHOST_DEBUG_KEYSTORE_BASE64`, so each one installs over the previous one. Create it once:
+
+```sh
+keytool -genkeypair -keystore pockethost-ci-debug.keystore -storetype PKCS12 \
+    -alias androiddebugkey -storepass android -keypass android \
+    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=PocketHost CI debug"
+base64 -w0 pockethost-ci-debug.keystore   # paste the output into the secret
+```
+
+It uses Android's standard debug-key passwords, so the file itself is what must stay private:
+anyone holding it can sign an APK that installs as an update over these debug builds and reads
+their data. Without the secret (for example in pull requests from forks), CI signs with a
+throwaway key and the run shows a warning. A local build uses the same key when the environment
+variable `POCKETHOST_DEBUG_KEYSTORE` points at the file; otherwise it uses the PC's own debug key
+and cannot update a CI build. Debug and release builds always have different keys.
+
+To set up release signing once:
 
 ```sh
 keytool -genkeypair -keystore pockethost-release.jks -alias pockethost \

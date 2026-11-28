@@ -48,7 +48,19 @@ android {
     // Release signing comes from the environment (CI secrets or a local shell), never from the
     // repository. Without POCKETHOST_KEYSTORE the release APK is left unsigned.
     val releaseKeystore = providers.environmentVariable("POCKETHOST_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
+    // A shared debug key (CI keeps it in a secret), so each debug build installs over the previous
+    // one. Without POCKETHOST_DEBUG_KEYSTORE, debug builds use this machine's own debug key.
+    val sharedDebugKeystore = providers.environmentVariable("POCKETHOST_DEBUG_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
     signingConfigs {
+        if (sharedDebugKeystore != null) {
+            create("sharedDebug") {
+                storeFile = file(sharedDebugKeystore)
+                // Android's standard debug-key passwords: the protection is that the file is private.
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
@@ -61,6 +73,7 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
+            if (sharedDebugKeystore != null) signingConfig = signingConfigs.getByName("sharedDebug")
         }
         release {
             // R8 is left off for the reference build so the open-source APK is trivially

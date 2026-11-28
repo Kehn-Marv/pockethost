@@ -74,8 +74,10 @@ APKs are built by GitHub Actions, not stored in the repository.
   [GitHub releases](../../releases). Use these on a phone you rely on: updates install over each
   other because they share one signing key.
 - **Test builds:** every push to `main` builds a debug APK, kept for 30 days under the run's
-  Artifacts in the [Actions](../../actions) tab. Each one is signed with a different throwaway
-  key, so you cannot update one with another, and uninstalling deletes PocketHost's data.
+  Artifacts in the [Actions](../../actions) tab (it downloads as a ZIP that contains the APK).
+  They share one debug key, so each installs over the previous one. A debug build cannot update
+  a release build or the other way round: switching means uninstalling, which deletes
+  PocketHost's data.
 
 ## Quick start
 
