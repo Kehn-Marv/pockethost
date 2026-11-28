@@ -1,0 +1,37 @@
+﻿PocketHost lifecycle run 2026-11-27T06:09:39
+== 1. Setup (from adb): create + deploy a service, Hosting Mode on, Start on boot on
+RESULT setup TIMEOUT
+   (Android refuses to start a foreground service from a background broadcast; expected)
+== 2. User opens PocketHost (foreground): hosting must start and run the workload
+   foreground service: True   worker pids: 9335
+RESULT http port=8100 -> 200 {"ok": true}
+== 3. UI closed: HOME, then remove the task from Recents
+   foreground service: True   worker pids: 9335
+RESULT http port=8100 -> 200 {"ok": true}
+== 4. Background kill (am kill: only kills processes Android considers safe to kill)
+   foreground service: True   worker pids: 9335
+RESULT http port=8100 -> 200 {"ok": true}
+== 5. Screen off + Doze (deviceidle force-idle)
+   Now forced in to deep idle mode
+   foreground service: True   worker pids: 9335
+RESULT http port=8100 -> 200 {"ok": true}
+== 6. Memory pressure signal (send-trim-memory RUNNING_CRITICAL)
+   
+RESULT http port=8100 -> 200 {"ok": true}
+== 7. Kill only the workload process (simulates a crash): restart policy must recover it
+   killed pid 9335; worker pids now: 9956
+RESULT status hostingEnabled=true serviceRunning=true workload=RUNNING pid=9956 restarts=1 lastError=exit code 137 (terminated by SIGKILL) recoveredOnStartup=0 lastExit=force-stopped or stopped by the user (Nov 27, 2026 6:08 AM) events=[restart_scheduled: Exited with exit code 137 (terminated by SIGKILL); restart attempt 1 | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | hosting_on: Hosting Mode turned on | deploy_activated: v1 is now active | deploy_built: Built v1 | project_created: Created 'lifecycle-probe' from template | boot: PocketHost was updated; Hosting Mode was off]
+RESULT http port=8100 -> 200 {"ok": true}
+== 8. Force-stop
+   worker pids before: 9956  after: 
+   foreground service: False
+== 9. User opens PocketHost again
+RESULT status hostingEnabled=true serviceRunning=true workload=RUNNING pid=10045 restarts=0 lastError=null recoveredOnStartup=1 lastExit=force-stopped or stopped by the user (Nov 27, 2026 6:13 AM) events=[workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 6:13 AM) | restart_scheduled: Exited with exit code 137 (terminated by SIGKILL); restart attempt 1 | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | hosting_on: Hosting Mode turned on | deploy_activated: v1 is now active]
+   worker pids: 10045
+RESULT http port=8100 -> 200 {"ok": true}
+== 10. Reboot the device (Hosting Mode on, Start on boot on)
+   boot completed: 1
+   foreground service: False   worker pids: 
+RESULT status hostingEnabled=true serviceRunning=false workload=STOPPED pid=null restarts=0 lastError=Stopped because the previous PocketHost session ended (force-stopped or stopped by the user (Nov 27, 2026 6:07 AM)) recoveredOnStartup=1 lastExit=force-stopped or stopped by the user (Nov 27, 2026 6:07 AM) events=[session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 6:07 AM) | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 6:13 AM) | restart_scheduled: Exited with exit code 137 (terminated by SIGKILL); restart attempt 1 | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | hosting_on: Hosting Mode turned on]
+RESULT http port=8100 -> error ConnectException: Failed to connect to /127.0.0.1:8100
+done; see C:\Users\chukw\Desktop\pockethost\lifecycle-results.txt

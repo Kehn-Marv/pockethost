@@ -1,0 +1,47 @@
+PocketHost
+Copyright 2026 The PocketHost contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Android application (APK) built from this repository bundles the third-party software listed
+below. Each component remains under its own license. Versions are the ones pinned in
+gradle/libs.versions.toml and scripts/stage_runtime.py.
+
+Embedded Python runtime (staged by scripts/stage_runtime.py from the official python.org Android
+release, python-3.14.10-<triple>.tar.gz, verified by SHA-256)
+  - CPython 3.14.10: Python Software Foundation License Version 2.
+    The full license text ships inside the APK as lib/python3.14/LICENSE.txt in the runtime asset
+    and is extracted with the standard library.
+  - Libraries included in that release and loaded by the interpreter:
+      OpenSSL (libssl_python.so, libcrypto_python.so): Apache License 2.0
+      SQLite (libsqlite3_python.so): public domain
+      libffi (in the _ctypes module): MIT License
+      liblzma / XZ Utils (in the _lzma module): BSD Zero Clause License / public domain
+      bzip2 (in the _bz2 module): bzip2 license (BSD-style)
+      Zstandard (in the _zstd module): BSD 3-Clause License
+      mpdecimal (in the _decimal module): BSD 2-Clause License
+      Expat (in the pyexpat module): MIT License
+      HACL* (in the hashlib and hmac modules): MIT License
+  - pip 26.2.2 (bundled wheel, ensurepip/_bundled): MIT License. The wheel vendors further
+    packages (for example certifi, whose CA bundle is under the Mozilla Public License 2.0); their
+    license files are inside the wheel.
+
+Android libraries (resolved from Google Maven and Maven Central)
+  - AndroidX (core-ktx, activity-compose, lifecycle, navigation-compose, work-runtime-ktx,
+    sqlite) and Jetpack Compose (ui, material3, material-icons-extended): Apache License 2.0
+  - SQLCipher for Android 4.20.0 (net.zetetic:sqlcipher-android): BSD-style license, Copyright (c)
+    Zetetic LLC. It includes cryptographic code from OpenSSL (Apache License 2.0).
+  - Kotlin standard library, kotlinx.coroutines, kotlinx.serialization: Apache License 2.0
+  - kaml (com.charleskorn.kaml), snakeyaml-engine-kmp (it.krzeminski) and its dependency
+    urlencoder-lib (net.thauvin.erik.urlencoder): Apache License 2.0
+  - OkHttp and Okio (com.squareup): Apache License 2.0
+  - JetBrains Java annotations (org.jetbrains:annotations): Apache License 2.0
+
+The reference relay (relay/) ships the :core module and its runtime libraries: the Kotlin standard
+library, kotlinx.coroutines, kotlinx.serialization, kaml, snakeyaml-engine-kmp, urlencoder-lib,
+OkHttp, Okio and the JetBrains annotations, all under the Apache License 2.0 (license names taken
+from each library's published POM).
+
+No other third-party code is copied into this repository. Test-only dependencies (JUnit 4,
+AndroidX Test, kotlinx-coroutines-test) are not included in the APK, apart from the separate
+instrumentation test APK.

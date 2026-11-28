@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketHost</string>
+    <string name="hosting_channel_name">Hosting Mode</string>
+    <string name="hosting_channel_description">Shown while PocketHost is keeping workloads running.</string>
+</resources>

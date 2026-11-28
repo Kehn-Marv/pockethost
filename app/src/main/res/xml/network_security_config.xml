@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext HTTP from the app process is blocked everywhere by default (Android's secure default
+  for targetSdk >= 28). The single exception is the device's own loopback interface: PocketHost's
+  HTTP clients talk to the workloads it hosts over 127.0.0.1 (Telegram update delivery, the
+  debug-only lifecycle receiver, device tests, and a relay running on the phone itself). That
+  traffic never leaves the device, so TLS adds no protection there. Health checks and the
+  gateway's upstream hop use raw sockets, which this file does not govern.
+
+  This policy covers the app's own Kotlin/Java networking only. Workload processes (Python,
+  including pip) are native code and are not restricted by it.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

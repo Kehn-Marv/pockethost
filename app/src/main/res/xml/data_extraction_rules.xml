@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PocketHost stores an encrypted database, Keystore-wrapped keys, and project data on device.
+  Automatic cloud and device-to-device transfer are disabled: the data-encryption keys are bound to
+  this device's Keystore and would not be usable after a transfer, and copying encrypted blobs off
+  the device widens the attack surface for no benefit. Portable backups are handled explicitly by
+  the app's own passphrase-based export instead.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,3 @@
+﻿INSTRUMENTATION_RESULT: longMsg=Process ProcessRecord{ff93d50 8811:dev.pockethost/u0a210} failed to attach
+INSTRUMENTATION_RESULT: shortMsg=failed to attach
+INSTRUMENTATION_CODE: 0

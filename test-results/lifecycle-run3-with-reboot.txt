@@ -1,0 +1,50 @@
+﻿PocketHost lifecycle run 2026-11-27T10:21:48
+== 1. Setup (from adb): create + deploy a service, Hosting Mode on, Start on boot on
+RESULT setup TIMEOUT
+   (Android refuses to start a foreground service from a background broadcast; expected)
+== 2. User opens PocketHost (foreground): hosting must start and run the workload
+   foreground service: True   worker pids: 10554
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 3. UI closed: HOME, then remove the task from Recents
+   foreground service: True   worker pids: 10554
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 4. Background kill (am kill: only kills processes Android considers safe to kill)
+   foreground service: True   worker pids: 10554
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 5. Screen off + Doze (deviceidle force-idle)
+   Now forced in to deep idle mode
+   foreground service: True   worker pids: 10554
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 6. Memory pressure signal (send-trim-memory RUNNING_CRITICAL)
+   
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 7. Kill only the workload process (simulates a crash): restart policy must recover it
+   killed pid 10554; worker pids now: 11185
+RESULT status hostingEnabled=true serviceRunning=true workload=RUNNING pid=11185 restarts=1 lastError=exit code 137 (terminated by SIGKILL) recoveredOnStartup=1 lastExit=force-stopped or stopped by the user (Nov 27, 2026 10:20 AM) events=[restart_scheduled: Exited with exit code 137 (terminated by SIGKILL); restart attempt 1 | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:20 AM) | workload_start: Started by Hosting Mode (v1) | boot: PocketHost was updated; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: PocketHost was updated or reinstalled (Nov 27, 2026 10:19 AM) | workload_start: Started by Hosting Mode (v1)]
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 8. Stop from Android's active-apps control (cmd activity stop-app, what the Task Manager's Stop button does)
+   worker pids before: 11185  after: 
+   foreground service: False
+== 9. User opens PocketHost again after stop-app
+RESULT status hostingEnabled=true serviceRunning=true workload=STARTING pid=11271 restarts=0 lastError=null recoveredOnStartup=1 lastExit=force-stopped or stopped by the user (Nov 27, 2026 10:26 AM) events=[workload_start: Started by Hosting Mode (v1) | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:26 AM) | restart_scheduled: Exited with exit code 137 (terminated by SIGKILL); restart attempt 1 | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:20 AM) | workload_start: Started by Hosting Mode (v1) | boot: PocketHost was updated; Hosting Mode resumed]
+   worker pids: 11271
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 10. App update while hosting (adb install -r of the same APK sends MY_PACKAGE_REPLACED)
+   Performing Streamed Install Success
+   worker pids before: 11271  after: 11413
+   foreground service: True
+RESULT status hostingEnabled=true serviceRunning=true workload=STARTING pid=11413 restarts=0 lastError=null recoveredOnStartup=1 lastExit=PocketHost was updated or reinstalled (Nov 27, 2026 10:27 AM) events=[workload_start: Started by Hosting Mode (v1) | boot: PocketHost was updated; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: PocketHost was updated or reinstalled (Nov 27, 2026 10:27 AM) | workload_start: Started by Hosting Mode (v1) | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:26 AM) | restart_scheduled: Exited with exit code 137 (terminated by SIGKILL); restart attempt 1 | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed]
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 11. Force-stop
+   worker pids before: 11413  after: 
+   foreground service: False
+== 12. User opens PocketHost again
+RESULT status hostingEnabled=true serviceRunning=true workload=STARTING pid=11514 restarts=0 lastError=null recoveredOnStartup=1 lastExit=force-stopped or stopped by the user (Nov 27, 2026 10:28 AM) events=[workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:28 AM) | workload_start: Started by Hosting Mode (v1) | boot: PocketHost was updated; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: PocketHost was updated or reinstalled (Nov 27, 2026 10:27 AM) | workload_start: Started by Hosting Mode (v1) | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:26 AM)]
+   worker pids: 11514
+RESULT http port=8100 -> 200 {"ok": true} (attempt 1)
+== 13. Reboot the device (Hosting Mode on, Start on boot on)
+   boot completed: 1
+   foreground service: True   worker pids: 3821
+RESULT status hostingEnabled=true serviceRunning=true workload=STARTING pid=3821 restarts=0 lastError=null recoveredOnStartup=1 lastExit=force-stopped or stopped by the user (Nov 27, 2026 10:18 AM) events=[workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:18 AM) | workload_start: Started by Hosting Mode (v1) | boot: Device booted; Hosting Mode resumed | session_recovered: Recovered 1 workload(s) after the previous session ended: force-stopped or stopped by the user (Nov 27, 2026 10:28 AM) | workload_start: Started by Hosting Mode (v1) | boot: PocketHost was updated; Hosting Mode resumed]
+RESULT http port=8100 -> 200 {"ok": true} (attempt 2)
+done; see C:\Users\chukw\Desktop\pockethost\test-results\lifecycle-run3-with-reboot.txt

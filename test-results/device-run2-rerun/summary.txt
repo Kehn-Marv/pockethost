@@ -1,0 +1,3 @@
+﻿PocketHost device tests 2026-11-27T10:13:41
+device: sdk_gphone64_x86_64, API 35, x86_64
+SecurityAndStorageTest OK (9 tests) in 11s

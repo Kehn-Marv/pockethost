@@ -1,0 +1,9 @@
+﻿PocketHost device tests 2026-11-27T10:06:19
+device: sdk_gphone64_x86_64, API 35, x86_64
+install app-debug.apk: Performing Streamed Install Success
+install app-debug-androidTest.apk: Performing Streamed Install Success
+PythonExecTest NO RESULT (see PythonExecTest.txt) in 40s
+SecurityAndStorageTest NO RESULT (see SecurityAndStorageTest.txt) in 51s
+EndToEndTest OK (9 tests) in 96s
+SubsystemsDeviceTest OK (5 tests) in 60s
+UiFlowTest OK (1 test) in 100s

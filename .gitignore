@@ -1,0 +1,40 @@
+# Build output
+.gradle/
+build/
+*/build/
+/build-*.log
+/build-*.done
+# CMake intermediates of the native launcher build
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+
+# Local config (machine-specific)
+local.properties
+# Signing keys never belong in the repository (CI reads them from secrets)
+*.jks
+*.keystore
+# Separate app being ported to PocketHost; not part of this repository
+/kobo/
+
+# Generated/staged runtime assets (produced by scripts/stage_runtime.py)
+/app/src/main/jniLibs/
+/app/src/main/assets/python/
+
+# Scratch output of local test runs (recorded results live in test-results/)
+/device-results/
+/device-run*.log
+/lifecycle-run*.log
+/lifecycle-results.txt
+/e2e.log
+/ui.log
+/subsys.log
+/inst.log
+/emulator.log
+
+# OS
+.DS_Store
+Thumbs.db

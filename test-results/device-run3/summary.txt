@@ -1,0 +1,8 @@
+﻿PocketHost device tests 2026-11-28T09:38:51
+device: sdk_gphone64_x86_64, API 35, x86_64
+PythonExecTest OK (4 tests) in 6s
+SecurityAndStorageTest OK (5 tests) in 1s
+EndToEndTest OK (9 tests) in 53s
+SubsystemsDeviceTest OK (5 tests) in 7s
+DataImportDeviceTest OK (13 tests) in 14s
+UiFlowTest OK (1 test) in 37s
